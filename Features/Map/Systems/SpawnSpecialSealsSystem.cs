@@ -5,6 +5,7 @@ using System.Linq;
 using TheDragonsPuzzleSeals.Core.Events;
 using TheDragonsPuzzleSeals.Core.Managers;
 using TheDragonsPuzzleSeals.Core.Utils;
+using TheDragonsPuzzleSeals.Features.Seals;
 
 namespace TheDragonsPuzzleSeals.Features.Map
 {
@@ -18,7 +19,7 @@ namespace TheDragonsPuzzleSeals.Features.Map
         private bool _hasFiveSealsMatch              = false;
         private Seal _intersectSeal                  = null;
 
-        public List<Tween> Execute()
+        public List<Tween> Process()
         {
             EvaluateSpecialSeal();
             InitializeSpecialSeal();

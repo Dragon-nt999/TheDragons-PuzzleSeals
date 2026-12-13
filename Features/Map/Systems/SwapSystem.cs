@@ -1,19 +1,24 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
+using TheDragonsPuzzleSeals.Features.Seals;
 
 namespace TheDragonsPuzzleSeals.Features.Map
 {
-	public static class SwapSystem
-	{
-        public static Dictionary<String, Vector2I> CalcData(Seal seal, Vector2 distance)
-		{
+	public class SwapSystem(MapContextModel ctx, Seal seal, Vector2 distance)
+    {
+        private SwapCommand swap;
+        private readonly MatchSystem match = new(ctx);
+        private readonly MapContextModel _ctx = ctx;
+        List<HashSet<Seal>> _matches = [];
+
+        public async Task Process()
+        {
             int currentX = seal.Model.X;
             int currentY = seal.Model.Y;
             int targetX = currentX;
             int targetY = currentY;
-
-            Dictionary<String, Vector2I> data = [];
 
             if (MathF.Abs(distance.X) > MathF.Abs(distance.Y))
             {
@@ -24,32 +29,22 @@ namespace TheDragonsPuzzleSeals.Features.Map
                 targetY += distance.Y > 0 ? 1 : -1;
             }
 
-            data["SwapFrom"] = new Vector2I(currentX, currentY);
-            data["SwapTo"]   = new Vector2I(targetX, targetY);
+            Vector2I target1 = new(currentX, currentY);
+            Vector2I target2 = new(targetX, targetY);
 
-            return data;
-        }
+            swap = new SwapCommand(_ctx, target1, target2);
+            swap.Execute();
+            await MapAnimService.PlaySwap(_ctx.SealViews, target1, target2);
 
-        public static void SwapData(Dictionary<Vector2I, Seal> sealViews, 
-                                     Vector2I from, Vector2I to)
-        {
-
-            // Update seal' model
-            if (GodotObject.IsInstanceValid(sealViews[from]))
+            List<HashSet<Seal>> matches = match.Process();
+            if(matches.Count > 0)
             {
-                sealViews[from].Model.X = to.X;
-                sealViews[from].Model.Y = to.Y;
-            }
-
-            if (GodotObject.IsInstanceValid(sealViews[to]))
+                await new ProcessMatchSystem(_ctx, matches).Process();
+            } else
             {
-                sealViews[to].Model.X = from.X;
-                sealViews[to].Model.Y = from.Y;
+                swap.Undo();
+                await MapAnimService.PlaySwap(_ctx.SealViews, target2, target1);
             }
-
-            (sealViews[from], sealViews[to]) =
-                    (sealViews[to], sealViews[from]);
-
         }
     }
 }

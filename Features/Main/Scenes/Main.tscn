@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://f5swmvcx6wvw"]
 
 [ext_resource type="PackedScene" uid="uid://3dcixtfqddje" path="res://Features/Map/Scenes/Map.tscn" id="1_0ovck"]
-[ext_resource type="PackedScene" uid="uid://f8rg44ow0k73" path="res://UI/HUD/Header.tscn" id="1_r0sft"]
-[ext_resource type="PackedScene" uid="uid://r4l72ri2c43q" path="res://World/Scenes/World.tscn" id="1_wh72m"]
-[ext_resource type="PackedScene" uid="uid://c3dk07tatye7m" path="res://UI/HUD/Footer.tscn" id="3_h3byd"]
+[ext_resource type="PackedScene" uid="uid://f8rg44ow0k73" path="res://Features/UI/HUD/Header.tscn" id="1_r0sft"]
+[ext_resource type="PackedScene" uid="uid://r4l72ri2c43q" path="res://Features/World/Scenes/World.tscn" id="1_wh72m"]
+[ext_resource type="PackedScene" uid="uid://c3dk07tatye7m" path="res://Features/UI/HUD/Footer.tscn" id="3_h3byd"]
 
 [node name="Main" type="Control" unique_id=317973538]
 layout_mode = 3

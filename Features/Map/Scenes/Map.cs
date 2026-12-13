@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using TheDragonsPuzzleSeals.Core.Managers;
+using TheDragonsPuzzleSeals.Features.Seals;
 
 namespace TheDragonsPuzzleSeals.Features.Map
 {
@@ -32,7 +33,7 @@ namespace TheDragonsPuzzleSeals.Features.Map
         private const float SwipeThreshold = 35.0f;
 
         private MapContextModel _ctx; 
-        private bool _isResolvingMatch = false;
+        private SwapSystem swapSystem;
 
         public override async void _Ready()
         {
@@ -96,7 +97,6 @@ namespace TheDragonsPuzzleSeals.Features.Map
                 _renderService.Render();
                 _renderService.SealTouched += OnSealTouched;
             }
-
         }
 
         /// <summary>
@@ -106,7 +106,7 @@ namespace TheDragonsPuzzleSeals.Features.Map
         /// <param name="startPosition"></param>
         private void OnSealTouched(Seal seal, Vector2 startPosition)
         {
-            _seletedSeal = seal;
+            _seletedSeal  = seal;
             _startPostion = startPosition;
         }
 
@@ -129,7 +129,7 @@ namespace TheDragonsPuzzleSeals.Features.Map
 
         private async Task HandleSwipe(Vector2 endPosition)
         {
-            if(_isResolvingMatch) return;
+            if(_ctx.OnResolvingMatch) return;
 
             Vector2 distance = endPosition - _startPostion;
             if(distance.Length() < SwipeThreshold)
@@ -143,28 +143,16 @@ namespace TheDragonsPuzzleSeals.Features.Map
             {
                 try
                 {
-                    // Swap seals
-                    SwapCommand swapCommand = new(_ctx, _seletedSeal, distance);
-                    await swapCommand.ExecuteAync();
-                    
-                    // Finding matches
-                    List<HashSet<Seal>> matches = MatchSystem.FindAndGroupMatch(_ctx);
-
-                    // Processing matches
-                    if(matches.Count > 0)
-                    {
-                        _isResolvingMatch = true;
-                        await new ResolveMatchCommand(_ctx, matches).ExecuteAync();
-                    } else
-                    {
-                        await swapCommand.Undo();
-                    }
+                    // Process Swap System
+                    swapSystem = new(_ctx, _seletedSeal, distance);
+                    _ctx.OnResolvingMatch = true;
+                    await swapSystem.Process();
                 } 
                 finally
                 {
                     // Reset Swap
                     _seletedSeal = null;
-                    _isResolvingMatch = false;
+                    _ctx.OnResolvingMatch = false;
                 }
             }
         }
@@ -205,6 +193,7 @@ namespace TheDragonsPuzzleSeals.Features.Map
             {
                 _renderService.SealTouched -= OnSealTouched;
                 _renderService.Clear();
+                ClearMap();
             }
         }
 

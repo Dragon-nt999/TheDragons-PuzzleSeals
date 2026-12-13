@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-namespace TheDragonsPuzzleSeals.Features.Map
+namespace TheDragonsPuzzleSeals.Features.FrameCells
 {
     public class FrameSealModel(Texture2D texture, Vector2 pos)
     {

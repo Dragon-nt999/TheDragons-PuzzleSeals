@@ -1,6 +1,6 @@
 using Godot;
 
-namespace TheDragonsPuzzleSeals.Features.Map
+namespace TheDragonsPuzzleSeals.Features.FrameCells
 {
     public enum FrameCellType
     {

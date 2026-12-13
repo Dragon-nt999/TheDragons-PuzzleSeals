@@ -2,7 +2,8 @@ using Godot;
 using System;
 using TheDragonsPuzzleSeals.Core.Managers;
 
-namespace TheDragonsPuzzleSeals.Features.Map
+namespace TheDragonsPuzzleSeals.Features.FrameCells
+
 {
     public partial class FrameCell : Node2D
     {
