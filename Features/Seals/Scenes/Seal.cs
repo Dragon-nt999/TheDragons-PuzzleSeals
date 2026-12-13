@@ -2,7 +2,7 @@ using Godot;
 using System;
 using System.Diagnostics;
 using TheDragonsPuzzleSeals.Core.Managers;
-namespace TheDragonsPuzzleSeals.Features.Map
+namespace TheDragonsPuzzleSeals.Features.Seals
 {
     [DebuggerDisplay("Type: {Model.Type} | Index: {Model.X}, {Model.Y}")]
     public partial class Seal : Area2D

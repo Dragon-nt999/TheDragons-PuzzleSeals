@@ -1,7 +1,7 @@
 using Godot;
 using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
+using TheDragonsPuzzleSeals.Features.Seals;
 
 namespace TheDragonsPuzzleSeals.Features.Map
 {
@@ -12,32 +12,28 @@ namespace TheDragonsPuzzleSeals.Features.Map
         private Vector2I _emptyCellRemaining;
         private readonly MapRenderService render = new(ctx);
 
-        public async Task PlayCascadeAsync()
-        {
-            // Calculate and get seals
-            GetSealsToCascade();
-
-            // Play animation cascade
-            await MapAnimService.PlayCascade(_sealsCascadeList);
-        }
-
-        /// <summary>
-        /// Calculate cascading tiles to fill empty cell
-        /// from empty cell list
-        /// </summary>
-        private void GetSealsToCascade()
+        public List<Seal> Process()
         {
             // Sorting and get empty cell 
             // which has highest Y property on per column
             List<MapObjectModel> cells = SortAndGetEmptyCells();
 
-            if(cells.Count <= 0) return;
+            List<Seal> list = [];
+
+            if(cells.Count <= 0) return list;
 
             foreach (var cell in cells)
             {
                 GetSealsAboveEmptyCell(cell);
                 FillEmptyCells();
             }
+
+            if(_sealsCascadeList.Count > 0)
+            {
+                list = _sealsCascadeList;
+            }
+
+            return list;
         }
 
         /// <summary>

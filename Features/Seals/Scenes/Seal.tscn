@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dodw3fltxycss"]
 
 [ext_resource type="Texture2D" uid="uid://85k77mrd3xpv" path="res://Assets/Textures/Seals/seal_blue.png" id="1_0eada"]
-[ext_resource type="Script" uid="uid://cmegio1jgo50g" path="res://Features/Map/Scenes/Seal/Seal.cs" id="1_m0muf"]
+[ext_resource type="Script" uid="uid://cmegio1jgo50g" path="res://Features/Seals/Scenes/Seal.cs" id="1_m0muf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bnnr1"]
 size = Vector2(153, 154)

@@ -2,6 +2,7 @@ using Godot;
 using System;
 using System.Collections.Generic;
 using TheDragonsPuzzleSeals.Core.Utils;
+using TheDragonsPuzzleSeals.Features.Seals;
 
 namespace TheDragonsPuzzleSeals.Features.Map
 {
@@ -21,6 +22,8 @@ namespace TheDragonsPuzzleSeals.Features.Map
 
         public Action<Seal, Vector2> OnSealTouched;
 
+        public bool OnResolvingMatch = false;
+
         /// <summary>
         /// Calculate position Seal or somethings else from SealMode[X, Y]
         /// </summary>
@@ -39,7 +42,7 @@ namespace TheDragonsPuzzleSeals.Features.Map
         /// Reset all seals (has SealAction: Swap, Refill, Fall) 
         /// when Resolve Match end
         /// </summary>
-        public void ResetAllSealsByAction()
+        public void ResetAllSeals()
         {
             foreach(var seal in SealViews)
             {

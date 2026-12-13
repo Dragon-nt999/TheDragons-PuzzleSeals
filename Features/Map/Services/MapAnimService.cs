@@ -3,6 +3,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using TheDragonsPuzzleSeals.Core.Managers;
+using TheDragonsPuzzleSeals.Core.Utils;
+using TheDragonsPuzzleSeals.Features.Seals;
 
 namespace TheDragonsPuzzleSeals.Features.Map
 {
@@ -14,8 +17,15 @@ namespace TheDragonsPuzzleSeals.Features.Map
         /// <param name="s1"></param>
         /// <param name="s2"></param>
         /// <returns></returns>
-        public static async Task PlaySwap(Seal s1, Seal s2)
+        public static async Task PlaySwap(Dictionary<Vector2I, Seal> sealViews,
+                                          Vector2I target1, 
+                                          Vector2I target2)
         {
+            Seal s1 = sealViews[target1];
+            Seal s2 = sealViews[target2];
+
+            if(!GDObject.Check(s1, s2)) return;
+
             List<Tween> tweens = [];
 
             tweens.Add(SealGlow(s1));
@@ -75,6 +85,49 @@ namespace TheDragonsPuzzleSeals.Features.Map
         }
 
         /// <summary>
+        /// Play destroy all seal in Match-3
+        /// </summary>
+        /// <param name="seals"></param>
+        /// <returns></returns>
+        public static async Task PlayDestroy(HashSet<Seal> seals)
+        {
+            List<Tween> tweens = [];
+            // Create Tween
+            foreach(Seal seal in seals)
+            {
+                Tween tween = seal.CreateTween();
+                float delay = seal.Model.Y * 0.05f;
+                delay = Mathf.Clamp(delay, 0.005f, 0.05f);
+                tween.TweenInterval(delay);
+                
+                tween.Parallel().TweenProperty(seal, "scale", Vector2.One * 1.3f, 0.2f);
+                tween.Parallel().TweenProperty(seal.Sprite, "self_modulate",
+                                                new Color(2f, 2f, 2f, 1f),
+                                                0.2f);
+
+                tween.TweenCallback(Callable.From(
+                    () =>
+                    {
+                        seal.QueueFree();
+                    }
+                ));
+
+                tweens.Add(tween);
+
+                // Play Vfx Explosion
+                VfxManager.Instance.Play(VfxType.Explosion, 
+                                            seal.VfxRemote,
+                                            Vector2.One,
+                                            seal.Model.Type.GetColor(),
+                                            seal.Model.Type.GetStringColor());
+
+            }
+
+            await WaitAll(tweens);
+            
+        }
+
+        /// <summary>
         /// Plays cascading seals
         /// </summary>
         /// <param name="seals"></param>
@@ -131,6 +184,13 @@ namespace TheDragonsPuzzleSeals.Features.Map
             return tween;
         }
 
+        /// <summary>
+        /// Glow Seal before destroy
+        /// </summary>
+        /// <param name="seal"></param>
+        /// <param name="glowIntensity"></param>
+        /// <param name="duration"></param>
+        /// <returns></returns>
         public static Tween SealGlow(Seal seal, float glowIntensity = 2.0f, double duration = 0.1f)
         {
             Tween tween = seal.CreateTween();
@@ -148,6 +208,94 @@ namespace TheDragonsPuzzleSeals.Features.Map
                                 );
 
             return tween;
+        }
+
+        /// <summary>
+        /// Play merge and destroy seals
+        /// </summary>
+        /// <param name="sealToMergeList"></param>
+        /// <returns></returns>
+        public static async Task PlayMergeSpecialSealsAndDestroy(HashSet<Seal> sealToMergeList)
+        {
+            List<Tween> tweens = [];
+            foreach (var seal in sealToMergeList)
+            {
+                if(GodotObject.IsInstanceValid(seal))
+                {
+                    // Create Tween
+                    Tween tween = seal.CreateTween();
+                    float delay = seal.Model.X * 0.05f;
+                    delay = Mathf.Clamp(delay, 0.005f, 0.03f);
+                    tween.TweenInterval(delay);
+
+                    tween.SetTrans(Tween.TransitionType.Quad); 
+                    tween.SetEase(Tween.EaseType.In);
+                    
+                    // Glow
+                    tween.TweenProperty(seal.Sprite,
+                                "self_modulate",
+                                new Color(2.0f, 2.0f, 2.0f, 1f),
+                                0.2f
+                                );
+                    
+                    // Move
+                    tween.TweenProperty(seal, "position", seal.Model.MoveTo.Value, 0.2f);
+                    tween.TweenCallback(Callable.From(
+                        () =>
+                        {
+                            seal.QueueFree();
+                        }
+                    ));
+
+                    tweens.Add(tween);
+                }
+            }
+
+            await WaitAll(tweens);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="specialSeals"></param>
+        /// <returns></returns>
+        public static async Task PlaySpawnSpecialSeals(HashSet<Seal> specialSeals)
+        {
+            List<Tween> tweens = [];
+            foreach(Seal seal in specialSeals)
+            {
+                if(!GDObject.Check(seal)) return;
+  
+                Tween tween = seal.CreateTween();
+
+                tween.TweenInterval(0.35f);
+
+                tween.TweenCallback(Callable.From(
+                    () =>
+                    {
+                        seal.ZIndex = 9;
+                        seal.Sprite.Texture = TextureManager.Instance.GetSealTexture(seal.Model.Type);
+                    }
+                ));
+
+                tween.SetTrans(Tween.TransitionType.Back); 
+                tween.SetEase(Tween.EaseType.Out);
+
+                tween.TweenProperty(seal, "scale", Vector2.One * 2f, 0.15f);
+
+                tween.TweenProperty(seal, "scale", Vector2.One * 1.1f, 0.15f);
+
+                tween.TweenCallback(Callable.From(
+                    () =>
+                    {
+                        seal.ZIndex = 0;
+                    }
+                ));
+
+                tweens.Add(tween);
+            }
+
+            await WaitAll(tweens);
         }
     }
 }

@@ -1,18 +1,20 @@
 using Godot;
 using System.Collections.Generic;
 using TheDragonsPuzzleSeals.Core.Managers;
+using TheDragonsPuzzleSeals.Features.Seals;
 
 namespace TheDragonsPuzzleSeals.Features.Map
 {
-    public class DestroySystem(MapContextModel ctx)
+    public class DestroySystem(MapContextModel ctx, HashSet<Seal> sealMatches)
     {
         private readonly MapContextModel _ctx = ctx;
-        public List<Tween> Execute(HashSet<Seal> sealMatches)
+        private readonly HashSet<Seal> _sealMatches = sealMatches;
+        public List<Tween> Process()
         {
             List<Tween> tweens = [];
-            if (sealMatches.Count > 0)
+            if (_sealMatches.Count > 0)
             {
-                foreach (var seal in sealMatches)
+                foreach (var seal in _sealMatches)
                 {
                     if(GodotObject.IsInstanceValid(seal))
                     {

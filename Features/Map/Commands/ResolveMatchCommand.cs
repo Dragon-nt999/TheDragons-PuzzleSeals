@@ -2,6 +2,7 @@ using Godot;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using TheDragonsPuzzleSeals.Features.Seals;
 
 namespace TheDragonsPuzzleSeals.Features.Map
 {
@@ -15,12 +16,12 @@ namespace TheDragonsPuzzleSeals.Features.Map
         /// Main execution function
         /// </summary>
         /// <returns></returns>
-        public async Task ExecuteAync()
+        public void Execute()
         {
             while (_initialMatches.Count > 0)
             {
-                await ProcessMatch();
-                _initialMatches = MatchSystem.FindAndGroupMatch(_ctx);
+                //await ProcessMatch();
+                //_initialMatches = MatchSystem.FindAndGroupMatch();
             }
         }
 
@@ -29,7 +30,7 @@ namespace TheDragonsPuzzleSeals.Features.Map
         /// Calls the Cascade System to cascading seals and spawn new seals
         /// </summary>
         /// <returns></returns>
-        private async Task ProcessMatch()
+        /*private async Task ProcessMatch()
         {
             List<Tween> tweensToAnimation = [];
 
@@ -38,10 +39,10 @@ namespace TheDragonsPuzzleSeals.Features.Map
                 var match = _initialMatches[i];
                 if (match.Count <= 3)
                 {
-                    tweensToAnimation = new DestroySystem(_ctx).Execute(match);
+                    tweensToAnimation = new DestroySystem(_ctx, match).Process();
                 } else
                 {
-                    tweensToAnimation = new SpawnSpecialSealsSystem(_ctx, match).Execute();
+                    tweensToAnimation = new SpawnSpecialSealsSystem(_ctx, match).Process();
                 }
                 _initialMatches.RemoveAt(i);
             }
@@ -53,8 +54,10 @@ namespace TheDragonsPuzzleSeals.Features.Map
             await new CascadeSystem(_ctx).PlayCascadeAsync();
 
             // Reset All Seals with SealAction: Swap, Fall, Refill
-            _ctx.ResetAllSealsByAction();   
-        }
+            _ctx.ResetAllSeals();   
+        }*/
+
+        public void Undo(){}
     }
 }
 

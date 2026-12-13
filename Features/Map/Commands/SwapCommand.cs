@@ -4,66 +4,74 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using TheDragonsPuzzleSeals.Core.Events;
 using TheDragonsPuzzleSeals.Core.Utils;
+using TheDragonsPuzzleSeals.Features.Seals;
 
 namespace TheDragonsPuzzleSeals.Features.Map
 {
-    public class SwapCommand(MapContextModel ctx, Seal seal, Vector2 distance) : ICommand
+    public class SwapCommand(MapContextModel ctx, Vector2I from, Vector2I to) : ICommand
     {
         private readonly MapContextModel _ctx = ctx;
-        private readonly Vector2 _distance    = distance;
-        private readonly Seal _seal           = seal;
-        private Dictionary<String, Vector2I> _dataSwap;
+        private readonly Vector2I _from = from;
+        private readonly Vector2I _to = to;
 
-        public async Task ExecuteAync()
+        public void Execute()
         {
-            _dataSwap = SwapSystem.CalcData(_seal, _distance);
-
-            await PlaySwap(_dataSwap["SwapFrom"], _dataSwap["SwapTo"]);
+            Process(_from, _to);
         }
 
-        public async Task Undo()
+        public void Undo()
         {
-            await PlaySwap(_dataSwap["SwapTo"], _dataSwap["SwapFrom"]);
+            Process(_to, _from, true);
         }
 
-        public async Task PlaySwap(Vector2I target1, 
-                                   Vector2I target2,
-                                   bool isUndo = false)
+        private void Process(Vector2I f, Vector2I t, bool isUndo = false)
         {
-            Seal seal1 = _ctx.SealViews[target1];
-            Seal seal2 = _ctx.SealViews[target2];
+            Seal seal1 = _ctx.SealViews[f];
+            Seal seal2 = _ctx.SealViews[t];
 
             if(!GDObject.Check(seal1, seal2)) return;
 
-            seal1.Model.MoveTo = _ctx.ConvertPosition(target2.X, target2.Y);
-            seal2.Model.MoveTo = _ctx.ConvertPosition(target1.X, target1.Y);
+            seal1.Model.MoveTo = _ctx.ConvertPosition(t.X, t.Y);
+            seal2.Model.MoveTo = _ctx.ConvertPosition(f.X, f.Y);
 
             // Bus Events to Hightlight StoneCell
             GameEventBus.Instance.Publish(
                 new SwapExecutedEvent(
-                    target1
+                    f
                 )
             );
 
             GameEventBus.Instance.Publish(
                 new SwapExecutedEvent(
-                    target2
+                    t
                 )
             );
 
-            // Play Animation
-            await MapAnimService.PlaySwap(seal1, seal2);
-
             seal1.Model.Action = SealAction.Swap;
             seal2.Model.Action = SealAction.Swap;
-            
-            if(isUndo)
+
+            SwapData(f, t);
+        }
+
+        private void SwapData(Vector2I from, Vector2I to)
+        {
+
+            // Update seal' model
+            if (GodotObject.IsInstanceValid(_ctx.SealViews[from]))
             {
-                seal1.Reset();
-                seal2.Reset();
+                _ctx.SealViews[from].Model.X = to.X;
+                _ctx.SealViews[from].Model.Y = to.Y;
             }
-            
-            SwapSystem.SwapData(_ctx.SealViews, target1, target2);
+
+            if (GodotObject.IsInstanceValid(_ctx.SealViews[to]))
+            {
+                _ctx.SealViews[to].Model.X = from.X;
+                _ctx.SealViews[to].Model.Y = from.Y;
+            }
+
+            (_ctx.SealViews[from], _ctx.SealViews[to]) =
+                    (_ctx.SealViews[to], _ctx.SealViews[from]);
+
         }
     }
 }

@@ -3,7 +3,7 @@ using System;
 using TheDragonsPuzzleSeals.Core.Events;
 using TheDragonsPuzzleSeals.Core.Managers;
 
-namespace TheDragonsPuzzleSeals.Features.Map
+namespace TheDragonsPuzzleSeals.Features.StoneCells
 {
     public partial class StoneCell : Node2D
     {

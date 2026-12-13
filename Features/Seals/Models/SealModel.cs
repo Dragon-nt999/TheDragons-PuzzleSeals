@@ -1,6 +1,6 @@
 using Godot;
 
-namespace TheDragonsPuzzleSeals.Features.Map
+namespace TheDragonsPuzzleSeals.Features.Seals
 {
     public class SealModel(int x, int y, SealType type)
     {

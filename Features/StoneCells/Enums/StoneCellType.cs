@@ -1,4 +1,4 @@
-namespace TheDragonsPuzzleSeals.Features.Map
+namespace TheDragonsPuzzleSeals.Features.StoneCells
 {
     public enum StoneCellType
     {

@@ -1,7 +1,11 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using TheDragonsPuzzleSeals.Features.FrameCells;
 using TheDragonsPuzzleSeals.Features.Map;
+using TheDragonsPuzzleSeals.Features.Seals;
+using TheDragonsPuzzleSeals.Features.StoneCells;
+
 
 namespace TheDragonsPuzzleSeals.Core.Managers
 {
