@@ -5,7 +5,7 @@ namespace TheDragonsPuzzleSeals.Core.Data
 {
     public record SpecialSealsData
     {
-        public HashSet<Seal> specialSeals { get; init; } = [];
-        public HashSet<Seal> sealToMergeList { get; init; } = [];
+        public HashSet<Seal> SpecialSeals { get; init; } = [];
+        public HashSet<Seal> SealToMergeList { get; init; } = [];
     }
 }
