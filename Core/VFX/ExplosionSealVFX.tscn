@@ -268,7 +268,7 @@ _data = {
 &"RESET": SubResource("Animation_nawoc")
 }
 
-[node name="ExplosionVFX" type="Node2D" unique_id=369660515]
+[node name="ExplosionSealVFX" type="Node2D" unique_id=369660515]
 
 [node name="Flash" type="GPUParticles2D" parent="." unique_id=1706730733]
 material = SubResource("CanvasItemMaterial_mtfkr")

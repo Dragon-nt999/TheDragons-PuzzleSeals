@@ -95,6 +95,8 @@ namespace TheDragonsPuzzleSeals.Features.Map
             // Create Tween
             foreach(Seal seal in seals)
             {
+                if(!GDObject.Check(seal)) return;
+
                 Tween tween = seal.CreateTween();
                 float delay = seal.Model.Y * 0.05f;
                 delay = Mathf.Clamp(delay, 0.005f, 0.05f);
@@ -105,27 +107,126 @@ namespace TheDragonsPuzzleSeals.Features.Map
                                                 new Color(2f, 2f, 2f, 1f),
                                                 0.2f);
 
+                // Hide seal
                 tween.TweenCallback(Callable.From(
                     () =>
                     {
-                        seal.QueueFree();
+                        seal.Visible = false;
                     }
                 ));
 
                 tweens.Add(tween);
 
                 // Play Vfx Explosion
-                VfxManager.Instance.Play(VfxType.Explosion, 
-                                            seal.VfxRemote,
-                                            Vector2.One,
-                                            seal.Model.Type.GetColor(),
-                                            seal.Model.Type.GetStringColor());
+                _= MapVFxService.PlayExplosionSealVfx(seal);
 
             }
 
             await WaitAll(tweens);
-            
         }
+
+        /// <summary>
+        /// Move Seal Power to Egg
+        /// </summary>
+        /// <param name="seals"></param>
+        /// <returns></returns>
+        public static async Task PlayFlySealPowerVfx(HashSet<Seal> seals)
+        {
+            List<Tween> tweens = [];
+            // Create Tween
+            foreach(Seal seal in seals)
+            {
+                if(!GDObject.Check(seal)) return;
+
+                Node2D vfx = MapVFxService.GetFlySealPowerVfx(seal);
+
+                if (vfx == null || !GDObject.Check(vfx)) return;
+
+                var egg = GameContext.Egg;
+                if (egg == null)
+                {
+                    vfx.QueueFree();
+                    return;
+                }
+
+                //Calculate path
+                float amplitude = (float)GD.RandRange(30.0, 80.0);
+                int frequency = GD.RandRange(1, 3);
+                int direction = GD.Randf() > 0.5f ? 1 : -1;
+                double randomDuration = GD.RandRange(0.8, 1.4);
+                float waveAmplitude = (float)GD.RandRange(15.0, 35.0);
+                float waveFrequency = (float)GD.RandRange(2.0, 4.0);
+
+                Vector2 baseScale = Vector2.One; 
+                float maxScaleBonus = (float)GD.RandRange(1, 1.5);
+
+                Vector2 startPos = vfx.Position;
+                Vector2 screenPos = egg.GetGlobalTransformWithCanvas() * (egg.Size * 0.5f);
+                Vector2 targetEgg = vfx.GetViewport().GetCanvasTransform().AffineInverse() * screenPos;
+
+                Vector2 moveDir = (targetEgg - startPos).Normalized();
+                Vector2 perpendicular = new(-moveDir.Y, moveDir.X);
+
+                Tween tween = vfx.CreateTween();
+
+                tween.SetProcessMode(Tween.TweenProcessMode.Idle);
+
+                tween.TweenInterval(0.5);
+
+                tweens.Add(tween);
+
+                // Move Seal Power
+                Tween tweenMove = vfx.CreateTween();
+
+                tweenMove.TweenMethod(Callable.From<float>((t) =>
+                {
+                    if(!GDObject.Check(vfx)) return;
+
+                    Vector2 linearPos = startPos.Lerp(targetEgg, t);
+
+                    float arcFactor = Mathf.Sin(t * Mathf.Pi); 
+                    float arcOffset = arcFactor * amplitude * direction;
+
+                    float waveOffset = Mathf.Sin(t * Mathf.Pi * waveFrequency) * waveAmplitude * arcFactor;
+
+                    vfx.Position = linearPos + (perpendicular * (arcOffset + waveOffset));
+
+                    vfx.Scale = baseScale + (Vector2.One * (arcFactor * maxScaleBonus));
+                }), 0.0f, 1.0f, randomDuration)
+                    .SetTrans(Tween.TransitionType.Sine)
+                    .SetEase(Tween.EaseType.InOut);
+
+                tweenMove.TweenCallback(Callable.From(
+                    () =>
+                    {
+                        // Remove Vfx
+                        if(GDObject.Check(vfx))
+                        {
+                            var particles = vfx.GetNodeOrNull<GpuParticles2D>("Particle");
+                            if (particles != null)
+                            {
+                                particles.Emitting = false;
+
+                                particles.Finished += () =>
+                                {
+                                    if (GDObject.Check(vfx))
+                                    {
+                                        vfx.QueueFree();
+                                    }
+                                };
+                            }
+                            else
+                            {
+                                vfx.QueueFree();
+                            }
+                        }
+                    }
+			    ));
+            }
+
+            await WaitAll(tweens);
+        }
+
 
         /// <summary>
         /// Plays cascading seals

@@ -35,6 +35,7 @@ namespace TheDragonsPuzzleSeals.Features.Map
                 if(matchToDestroy.Count > 0)
                 {
                     await MapAnimService.PlayDestroy(matchToDestroy);
+                    await MapAnimService.PlayFlySealPowerVfx(matchToDestroy);
                     new DestroyCommand(_ctx, matchToDestroy).Execute();
                 }
                 
