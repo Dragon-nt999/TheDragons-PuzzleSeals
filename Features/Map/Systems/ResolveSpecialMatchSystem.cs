@@ -24,8 +24,8 @@ namespace TheDragonsPuzzleSeals.Features.Map
                 Seal specialSeal = EvaluateSpecialSeal(sealMatches);
                 if(GDObject.Check(specialSeal))
                 {
-                    data.specialSeals.Add(specialSeal);
-                    data.sealToMergeList.UnionWith(CollectMergeSeals(sealMatches, specialSeal));
+                    data.SpecialSeals.Add(specialSeal);
+                    data.SealToMergeList.UnionWith(CollectMergeSeals(sealMatches, specialSeal));
                 }
             }
 

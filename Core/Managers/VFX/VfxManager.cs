@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using TheDragonsPuzzleSeals.Core.Utils;
+using TheDragonsPuzzleSeals.Features.Seals;
 
 namespace TheDragonsPuzzleSeals.Core.Managers
 {
@@ -45,6 +46,18 @@ namespace TheDragonsPuzzleSeals.Core.Managers
 				
 		}
 
+		public PackedScene GetVfx(VfxType type)
+		{
+			if(!_loadedCache.TryGetValue(type, out var scene))
+			{
+				scene = GD.Load<PackedScene>(type.GetPath());
+
+				_loadedCache[type] = scene;
+			}
+
+			return scene;
+		}
+
 		private void PreloadVfx(params VfxType[] types)
 		{
 			foreach(var type in types)
@@ -57,77 +70,6 @@ namespace TheDragonsPuzzleSeals.Core.Managers
 				}
 			}
 			
-		}
-
-		public void Play(VfxType type, 
-						 RemoteTransform2D remoteTransform,
-						 Vector2? scale = null,
-						 Color? color = null,
-						 string colorString = "blue",
-						 float duration = 1.5f)
-		{
-			if(!_loadedCache.TryGetValue(type, out var scene))
-			{
-				scene = GD.Load<PackedScene>(type.GetPath());
-
-				if(scene == null)
-				{
-					return;
-				}
-
-				_loadedCache[type] = scene;
-			}
-
-			var vfx = scene.Instantiate<Node2D>();
-			vfx.ZIndex = 10;
-			GetTree().CurrentScene.AddChild(vfx);
-			remoteTransform.RemotePath = vfx.GetPath();
-
-			// Scale Vfx
-			if(scale.HasValue)
-			{
-				vfx.Scale = scale.Value;
-			}
-
-			// Change Color
-			if(color.HasValue)
-			{
-                SetParticleColor(vfx, "Flash", color.Value);
-			}
-
-			// Play VFX by color
-			var animPlayer = vfx.GetNodeOrNull<AnimationPlayer>("AnimationPlayer");
-			string nameAnim = "Explosion_" + colorString;
-
-			if(animPlayer != null)
-			{
-				
-				if(animPlayer.HasAnimation(nameAnim))
-				{
-					animPlayer.Play(nameAnim);
-				}
-			}
-
-			Tween tween = vfx.CreateTween();
-
-			tween.TweenInterval(duration);
-
-			tween.TweenCallback(Callable.From(
-				() =>
-				{
-					if(GDObject.Check(remoteTransform))
-					{
-						remoteTransform.RemotePath = new NodePath();
-					}
-
-					// Remove Vfx
-					if(GDObject.Check(vfx))
-					{
-						vfx.QueueFree();
-					}
-					
-				}
-			));
 		}
 
 		private static void TriggerParticleRecursively(Node node)
@@ -146,19 +88,11 @@ namespace TheDragonsPuzzleSeals.Core.Managers
 			}
 		}
 
-		private static void SetParticleColor(Node parent, string nodeName, Color color)
-		{
-			var particle = parent.GetNodeOrNull<GpuParticles2D>(nodeName);
-			if(particle != null)
-			{
-				particle.Modulate = color;
-			}
-		}
-
 		public void ClearCache()
 		{
 			_loadedCache.Clear();
 		}
+
 	}
 
 }

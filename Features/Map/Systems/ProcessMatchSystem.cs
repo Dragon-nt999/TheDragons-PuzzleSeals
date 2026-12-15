@@ -35,6 +35,7 @@ namespace TheDragonsPuzzleSeals.Features.Map
                 if(matchToDestroy.Count > 0)
                 {
                     await MapAnimService.PlayDestroy(matchToDestroy);
+                    await MapAnimService.PlayFlySealPowerVfx(matchToDestroy);
                     new DestroyCommand(_ctx, matchToDestroy).Execute();
                 }
                 
@@ -45,13 +46,13 @@ namespace TheDragonsPuzzleSeals.Features.Map
                     SpecialSealsData specialSealsData = new ResolveSpecialMatchSystem(_ctx, initSpecialMatchList).Process();
 
                     // Udapte data
-                    new ResolveSpecialMatchCommand(_ctx, specialSealsData.sealToMergeList).Execute();
+                    new ResolveSpecialMatchCommand(_ctx, specialSealsData.SealToMergeList).Execute();
 
                     // Merge and destroy seals
-                    _= MapAnimService.PlayMergeSpecialSealsAndDestroy(specialSealsData.sealToMergeList);
+                    _= MapAnimService.PlayMergeSpecialSealsAndDestroy(specialSealsData.SealToMergeList);
 
                     // Spawn special seal
-                    await MapAnimService.PlaySpawnSpecialSeals(specialSealsData.specialSeals); 
+                    await MapAnimService.PlaySpawnSpecialSeals(specialSealsData.SpecialSeals); 
                 }
                 
                 // Cascade and Fill seal

@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://f8rg44ow0k73"]
 
+[ext_resource type="Script" uid="uid://c1uif0qaj6hi3" path="res://Features/UI/HUD/Header.cs" id="1_sj233"]
 [ext_resource type="Texture2D" uid="uid://c7apjv1o3mjbq" path="res://Assets/Textures/HUD/Header/board_target.png" id="1_wfcr1"]
 [ext_resource type="Texture2D" uid="uid://c6ebnfjhavsff" path="res://Assets/Textures/HUD/Header/egg.png" id="2_o4a5a"]
 [ext_resource type="Texture2D" uid="uid://bbcokwn2ugq6u" path="res://Assets/Textures/HUD/Header/board_move.png" id="2_om513"]
@@ -7,13 +8,15 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a1wws"]
 
-[node name="Header" type="Control" unique_id=1790902511]
+[node name="Header" type="Control" unique_id=1790902511 node_paths=PackedStringArray("_egg")]
 layout_mode = 3
 anchors_preset = 10
 anchor_right = 1.0
 offset_top = 30.0
 offset_bottom = 398.0
 grow_horizontal = 2
+script = ExtResource("1_sj233")
+_egg = NodePath("MarginContainer/HBoxContainer/EggContainer/MarginContainer/Egg")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1422978250]
 layout_mode = 1
@@ -30,9 +33,10 @@ theme_override_constants/margin_right = 20
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=53612008]
 layout_mode = 2
-theme_override_constants/separation = -48
+theme_override_constants/separation = 0
 
 [node name="TargetContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer" unique_id=1182166381]
+visible = false
 custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_a1wws")
@@ -47,7 +51,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="EggContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer" unique_id=1395180662]
-custom_minimum_size = Vector2(500, 0)
+custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_a1wws")
 

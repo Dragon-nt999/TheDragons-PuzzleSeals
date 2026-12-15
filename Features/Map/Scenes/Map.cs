@@ -1,6 +1,4 @@
 using Godot;
-using System;
-using System.Collections.Generic;
 using System.Threading.Tasks;
 using TheDragonsPuzzleSeals.Core.Managers;
 using TheDragonsPuzzleSeals.Features.Seals;
@@ -48,7 +46,8 @@ namespace TheDragonsPuzzleSeals.Features.Map
 
             // Load VFX
             VfxManager.Instance.ClearCache();
-            await VfxManager.Instance.PreloadAndWarmupVfx(VfxType.Explosion);
+            VfxType[] vfxTypes = {VfxType.ExplosionSeal, VfxType.FlyingPowerSeal};
+            await VfxManager.Instance.PreloadAndWarmupVfx(vfxTypes);
             
             // Calculate Seal size, offset
             Vector2 mapSize = _mapArea.Size;
@@ -203,7 +202,7 @@ namespace TheDragonsPuzzleSeals.Features.Map
             var warmup = CreateTween();
             warmup.TweenProperty(this, CanvasItem.PropertyName.SelfModulate.ToString(), Colors.White, 0.001f);
             warmup.TweenProperty(this, Node2D.PropertyName.Scale.ToString(), Vector2.One, 0.001f);
-            warmup.TweenProperty(this, Node2D.PropertyName.Position.ToString(), Position, 0.001f);
+            warmup.TweenProperty(this, Node2D.PropertyName.Position.ToString(), this.Position, 0.001f);
             warmup.CustomStep(0.001f);
             warmup.Kill();
         }

@@ -69,6 +69,7 @@ namespace TheDragonsPuzzleSeals.Features.Seals
         public override void _ExitTree()
         {
             InputEvent -= OnTouchedEvent;
+            QueueFree();
         }
     }
 }

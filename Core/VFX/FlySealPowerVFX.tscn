@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://c3xxnpk0e7gwu"]
+
+[ext_resource type="Texture2D" uid="uid://qe0wnk3wbm71" path="res://Assets/Textures/VFX/sprite_dust.png" id="1_oyhpd"]
+[ext_resource type="Texture2D" uid="uid://85k77mrd3xpv" path="res://Assets/Textures/Seals/seal_blue.png" id="2_4jq1y"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_n6rdc"]
+blend_mode = 1
+particles_animation = true
+particles_anim_h_frames = 7
+particles_anim_v_frames = 7
+particles_anim_loop = true
+
+[sub_resource type="Curve" id="Curve_cul5x"]
+_data = [Vector2(0, 1), 0.0, -0.11900444, 0, 0, Vector2(0.7614213, 0.9550562), -0.23299824, -0.23299824, 0, 0, Vector2(1, 0.022471905), -3.0648236, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_s7d61"]
+curve = SubResource("Curve_cul5x")
+
+[sub_resource type="Curve" id="Curve_6ufqx"]
+_data = [Vector2(0, 0.97752815), 0.0, 0.1844572, 0, 0, Vector2(1, 0.011235952), -3.0435398, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_8awrp"]
+curve = SubResource("Curve_6ufqx")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_34hqs"]
+particle_flag_disable_z = true
+angle_min = 1.0728835e-05
+angle_max = 300.0
+spread = 180.0
+initial_velocity_min = 50.0
+initial_velocity_max = 60.0
+gravity = Vector3(0, 0, 0)
+scale_min = 3.0
+scale_max = 5.0
+scale_curve = SubResource("CurveTexture_8awrp")
+alpha_curve = SubResource("CurveTexture_s7d61")
+
+[node name="FlySealPowerVFX" type="Node2D" unique_id=1486636584]
+
+[node name="Particle" type="GPUParticles2D" parent="." unique_id=391077777]
+material = SubResource("CanvasItemMaterial_n6rdc")
+amount = 50
+texture = ExtResource("1_oyhpd")
+process_material = SubResource("ParticleProcessMaterial_34hqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1167493648]
+visible = false
+modulate = Color(1, 1, 1, 0.49411765)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_4jq1y")

@@ -1,5 +1,6 @@
 using Godot;
 using System.Collections.Generic;
+using TheDragonsPuzzleSeals.Core.Utils;
 using TheDragonsPuzzleSeals.Features.Seals;
 
 namespace TheDragonsPuzzleSeals.Features.Map
@@ -20,6 +21,8 @@ namespace TheDragonsPuzzleSeals.Features.Map
                         // Update data
                         _ctx.SealViews[new Vector2I(seal.Model.X, seal.Model.Y)] = null;
                         _ctx.MapData[seal.Model.X, seal.Model.Y].Type = ObjectType.Null;
+                        
+                        if(GDObject.Check(seal)) seal.QueueFree();
                     }
                 }
             }
