@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c3xxnpk0e7gwu"]
 
-[ext_resource type="Texture2D" uid="uid://qe0wnk3wbm71" path="res://Assets/Textures/VFX/sprite_dust.png" id="1_oyhpd"]
-[ext_resource type="Texture2D" uid="uid://85k77mrd3xpv" path="res://Assets/Textures/Seals/seal_blue.png" id="2_4jq1y"]
+[ext_resource type="Texture2D" uid="uid://qe0wnk3wbm71" path="res://Assets/Textures/Vfx/sprite_dust.png" id="1_oyhpd"]
+[ext_resource type="Texture2D" uid="uid://bug24fbclepbl" path="res://Assets/Textures/Seal_mark/seal_mark_blue.png" id="2_oyhpd"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_n6rdc"]
 blend_mode = 1
@@ -37,6 +37,8 @@ scale_max = 5.0
 scale_curve = SubResource("CurveTexture_8awrp")
 alpha_curve = SubResource("CurveTexture_s7d61")
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4jq1y"]
+
 [node name="FlySealPowerVFX" type="Node2D" unique_id=1486636584]
 
 [node name="Particle" type="GPUParticles2D" parent="." unique_id=391077777]
@@ -45,8 +47,9 @@ amount = 50
 texture = ExtResource("1_oyhpd")
 process_material = SubResource("ParticleProcessMaterial_34hqs")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1167493648]
-visible = false
-modulate = Color(1, 1, 1, 0.49411765)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_4jq1y")
+[node name="Mark" type="Sprite2D" parent="." unique_id=1167493648]
+modulate = Color(1, 1, 1, 0.78431374)
+material = SubResource("CanvasItemMaterial_4jq1y")
+position = Vector2(3, -15)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_oyhpd")

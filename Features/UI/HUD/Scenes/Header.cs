@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using TheDragonsPuzzleSeals.Core;
 
 namespace TheDragonsPuzzleSeals.Features.UI
 {

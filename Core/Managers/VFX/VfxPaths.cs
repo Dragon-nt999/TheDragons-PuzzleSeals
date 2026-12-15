@@ -7,8 +7,8 @@ namespace TheDragonsPuzzleSeals.Core.Managers
 	{
 		private static readonly Dictionary<VfxType, string> Paths = new()
 		{
-			{VfxType.ExplosionSeal, "res://Core/VFX/ExplosionSealVFX.tscn"},
-			{VfxType.FlyingPowerSeal, "res://Core/VFX/FlySealPowerVFX.tscn"}
+			{VfxType.ExplosionSeal, "res://Core/Vfx/ExplosionSealVFX.tscn"},
+			{VfxType.FlyingPowerSeal, "res://Core/Vfx/FlySealPowerVFX.tscn"}
 		};
 
 		public static string GetPath(this VfxType type)

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Godot;
@@ -65,6 +66,7 @@ namespace TheDragonsPuzzleSeals.Features.Map
 			GetSceneTree().CurrentScene.AddChild(vfx);
 			vfx.Position = seal.GlobalPosition;
 			SetParticleColor(vfx, "Particle", seal.Model.Type.GetColor());
+			SetTextureMark(vfx, "Mark", seal.Model.Type);
 
             return vfx;
 		}
@@ -75,6 +77,17 @@ namespace TheDragonsPuzzleSeals.Features.Map
 			if(particle != null)
 			{
 				particle.Modulate = color;
+			}
+		}
+
+		private static void SetTextureMark(Node parent, string nodeName,
+										   SealType type = SealType.blue,
+										   String prefix = "Seal_mark_")
+		{
+			var sprite = parent.GetNodeOrNull<Sprite2D>(nodeName);
+			if(sprite != null)
+			{
+				sprite.Texture = TextureManager.Instance.GetSealMarkTexture(type);
 			}
 		}
     }

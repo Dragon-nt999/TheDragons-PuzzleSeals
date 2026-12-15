@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6ebnfjhavsff"
-path="res://.godot/imported/egg.png-6c3116a15d8e0248367d60bb29315a58.ctex"
+uid="uid://cqfrtetpyypj4"
+path="res://.godot/imported/egg_none.png-0b1612a24e03d968475232669b7dea74.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/HUD/Header/egg.png"
-dest_files=["res://.godot/imported/egg.png-6c3116a15d8e0248367d60bb29315a58.ctex"]
+source_file="res://Assets/Textures/HUD/Header/Egg/egg_none.png"
+dest_files=["res://.godot/imported/egg_none.png-0b1612a24e03d968475232669b7dea74.ctex"]
 
 [params]
 

@@ -1,0 +1,201 @@
+[gd_scene format=3 uid="uid://f8rg44ow0k73"]
+
+[ext_resource type="Script" uid="uid://c1uif0qaj6hi3" path="res://Features/UI/HUD/Scenes/Header.cs" id="1_sj233"]
+[ext_resource type="Texture2D" uid="uid://c7apjv1o3mjbq" path="res://Assets/Textures/HUD/Header/board_target.png" id="1_wfcr1"]
+[ext_resource type="Texture2D" uid="uid://bbcokwn2ugq6u" path="res://Assets/Textures/HUD/Header/board_move.png" id="2_om513"]
+[ext_resource type="Texture2D" uid="uid://cqfrtetpyypj4" path="res://Assets/Textures/HUD/Header/Egg/egg_none.png" id="3_wxabh"]
+[ext_resource type="Texture2D" uid="uid://bug24fbclepbl" path="res://Assets/Textures/Seal_mark/seal_mark_blue.png" id="4_24jeh"]
+[ext_resource type="Texture2D" uid="uid://dlto5xs153ufr" path="res://Assets/Textures/HUD/Header/Egg/stone_pedestal.png" id="4_dwdcl"]
+[ext_resource type="Texture2D" uid="uid://qe0wnk3wbm71" path="res://Assets/Textures/Vfx/sprite_dust.png" id="5_ftlbg"]
+[ext_resource type="Texture2D" uid="uid://otb5rx2hymob" path="res://Assets/Textures/Seal_mark/seal_mark_green.png" id="6_ftlbg"]
+[ext_resource type="Texture2D" uid="uid://d1585it7k5a7t" path="res://Assets/Textures/Seal_mark/seal_mark_red.png" id="7_4fjpc"]
+[ext_resource type="Texture2D" uid="uid://cg3af1mopvd1n" path="res://Assets/Textures/Seal_mark/seal_mark_yellow.png" id="8_wxabh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a1wws"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4fjpc"]
+blend_mode = 1
+particles_animation = true
+particles_anim_h_frames = 7
+particles_anim_v_frames = 7
+particles_anim_loop = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ftlbg"]
+particle_flag_disable_z = true
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 0, 0)
+scale_min = 4.0
+scale_max = 7.0
+color = Color(0.16444838, 0.7629771, 0.8370883, 1)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wxabh"]
+particle_flag_disable_z = true
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 0, 0)
+scale_min = 4.0
+scale_max = 8.0
+color = Color(0.32941177, 0.7921569, 0.41960785, 1)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4fjpc"]
+particle_flag_disable_z = true
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 0, 0)
+scale_min = 4.0
+scale_max = 8.0
+color = Color(0.9922685, 0.5163169, 0.53905326, 1)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_88p0n"]
+particle_flag_disable_z = true
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 0, 0)
+scale_min = 6.0
+scale_max = 6.0
+color = Color(0.73172444, 0.69994575, 0.20545828, 1)
+
+[node name="Header" type="Control" unique_id=1790902511 node_paths=PackedStringArray("_egg")]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 30.0
+offset_bottom = 398.0
+grow_horizontal = 2
+script = ExtResource("1_sj233")
+_egg = NodePath("MarginContainer/HBoxContainer/EggContainer/MarginContainer/Egg")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1422978250]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -225.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=53612008]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TargetContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer" unique_id=1182166381]
+visible = false
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_a1wws")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/TargetContainer" unique_id=1589730116]
+layout_mode = 2
+
+[node name="Board" type="TextureRect" parent="MarginContainer/HBoxContainer/TargetContainer/MarginContainer" unique_id=587222020]
+layout_mode = 2
+texture = ExtResource("1_wfcr1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EggContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer" unique_id=1395180662]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_a1wws")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/EggContainer" unique_id=620083672]
+layout_mode = 2
+
+[node name="Egg" type="TextureRect" parent="MarginContainer/HBoxContainer/EggContainer/MarginContainer" unique_id=1175472484]
+layout_mode = 2
+texture = ExtResource("3_wxabh")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Mark_blue" type="Sprite2D" parent="MarginContainer/HBoxContainer/EggContainer/MarginContainer/Egg" unique_id=1199579428]
+visible = false
+clip_children = 1
+position = Vector2(301, 215)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("4_24jeh")
+
+[node name="Particle" type="GPUParticles2D" parent="MarginContainer/HBoxContainer/EggContainer/MarginContainer/Egg/Mark_blue" unique_id=1484445733]
+material = SubResource("CanvasItemMaterial_4fjpc")
+emitting = false
+amount = 50
+texture = ExtResource("5_ftlbg")
+lifetime = 5.0
+process_material = SubResource("ParticleProcessMaterial_ftlbg")
+
+[node name="Mark_green" type="Sprite2D" parent="MarginContainer/HBoxContainer/EggContainer/MarginContainer/Egg" unique_id=1051048590]
+visible = false
+clip_children = 1
+position = Vector2(306.99997, 199.99995)
+scale = Vector2(0.37, 0.37)
+texture = ExtResource("6_ftlbg")
+
+[node name="Particle" type="GPUParticles2D" parent="MarginContainer/HBoxContainer/EggContainer/MarginContainer/Egg/Mark_green" unique_id=1199985526]
+material = SubResource("CanvasItemMaterial_4fjpc")
+emitting = false
+amount = 50
+texture = ExtResource("5_ftlbg")
+lifetime = 5.0
+process_material = SubResource("ParticleProcessMaterial_wxabh")
+
+[node name="Mark_red" type="Sprite2D" parent="MarginContainer/HBoxContainer/EggContainer/MarginContainer/Egg" unique_id=1702720798]
+visible = false
+clip_children = 1
+position = Vector2(303.00006, 205.99994)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("7_4fjpc")
+
+[node name="Particle" type="GPUParticles2D" parent="MarginContainer/HBoxContainer/EggContainer/MarginContainer/Egg/Mark_red" unique_id=919577368]
+material = SubResource("CanvasItemMaterial_4fjpc")
+emitting = false
+amount = 50
+texture = ExtResource("5_ftlbg")
+lifetime = 5.0
+process_material = SubResource("ParticleProcessMaterial_4fjpc")
+
+[node name="Mark_yellow" type="Sprite2D" parent="MarginContainer/HBoxContainer/EggContainer/MarginContainer/Egg" unique_id=1876727158]
+visible = false
+clip_children = 1
+position = Vector2(299.99994, 204.99994)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("8_wxabh")
+
+[node name="Particle" type="GPUParticles2D" parent="MarginContainer/HBoxContainer/EggContainer/MarginContainer/Egg/Mark_yellow" unique_id=525221667]
+material = SubResource("CanvasItemMaterial_4fjpc")
+emitting = false
+amount = 50
+texture = ExtResource("5_ftlbg")
+lifetime = 5.0
+process_material = SubResource("ParticleProcessMaterial_88p0n")
+
+[node name="stonestage" type="TextureRect" parent="MarginContainer/HBoxContainer/EggContainer/MarginContainer" unique_id=1407490667]
+layout_mode = 2
+texture = ExtResource("4_dwdcl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MoveContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer" unique_id=1079315143]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_a1wws")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/MoveContainer" unique_id=1038796848]
+layout_mode = 2
+
+[node name="Board" type="TextureRect" parent="MarginContainer/HBoxContainer/MoveContainer/MarginContainer" unique_id=2122555412]
+layout_mode = 2
+texture = ExtResource("2_om513")
+expand_mode = 1
+stretch_mode = 5

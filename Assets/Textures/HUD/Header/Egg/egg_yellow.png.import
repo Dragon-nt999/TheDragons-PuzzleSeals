@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c07a1i4siudwd"
-path="res://.godot/imported/stonestage.png-98fcdd503f00f873dfea226fc9368ca7.ctex"
+uid="uid://xet0skgmcvf7"
+path="res://.godot/imported/egg_yellow.png-8c45ad88d74cc6848f3cb62ebe8110b4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/HUD/Header/stonestage.png"
-dest_files=["res://.godot/imported/stonestage.png-98fcdd503f00f873dfea226fc9368ca7.ctex"]
+source_file="res://Assets/Textures/HUD/Header/Egg/egg_yellow.png"
+dest_files=["res://.godot/imported/egg_yellow.png-8c45ad88d74cc6848f3cb62ebe8110b4.ctex"]
 
 [params]
 
