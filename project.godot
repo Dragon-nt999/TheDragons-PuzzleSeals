@@ -12,7 +12,7 @@ config_version=5
 
 config/name="The Dragons Puzzle Seals"
 run/main_scene="uid://f5swmvcx6wvw"
-config/features=PackedStringArray("4.7", "C#", "Mobile")
+config/features=PackedStringArray("4.8", "C#", "Mobile")
 config/icon="res://icon.svg"
 
 [autoload]
