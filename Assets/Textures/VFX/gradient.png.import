@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmdjcsnp461ka"
-path="res://.godot/imported/gradient.png-aed4b0901f742383820f34fa2ba8165c.ctex"
+path="res://.godot/imported/gradient.png-d79e443cea82edfa8fc399979f1343fe.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/VFX/gradient.png"
-dest_files=["res://.godot/imported/gradient.png-aed4b0901f742383820f34fa2ba8165c.ctex"]
+source_file="res://Assets/Textures/Vfx/gradient.png"
+dest_files=["res://.godot/imported/gradient.png-d79e443cea82edfa8fc399979f1343fe.ctex"]
 
 [params]
 

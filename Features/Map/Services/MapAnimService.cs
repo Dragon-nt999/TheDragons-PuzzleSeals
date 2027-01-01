@@ -3,6 +3,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using TheDragonsPuzzleSeals.Core;
+using TheDragonsPuzzleSeals.Core.Events;
 using TheDragonsPuzzleSeals.Core.Managers;
 using TheDragonsPuzzleSeals.Core.Utils;
 using TheDragonsPuzzleSeals.Features.Seals;
@@ -57,7 +59,7 @@ namespace TheDragonsPuzzleSeals.Features.Map
         /// <param name="duration"></param>
         /// <param name="type"></param>
         /// <returns></returns>
-        private static Tween MoveTo(Seal seal, 
+        public static Tween MoveTo(Seal seal, 
                                     double delay = 0, 
                                     double duration = 0.2,
                                     Animtype type = Animtype.Move)
@@ -138,6 +140,8 @@ namespace TheDragonsPuzzleSeals.Features.Map
             {
                 if(!GDObject.Check(seal)) return;
 
+                if(seal.Model.Type != GameContext.EggType && GameContext.EggType != SealType.none) return;
+
                 Node2D vfx = MapVFxService.GetFlySealPowerVfx(seal);
 
                 if (vfx == null || !GDObject.Check(vfx)) return;
@@ -149,27 +153,7 @@ namespace TheDragonsPuzzleSeals.Features.Map
                     return;
                 }
 
-                //Calculate path
-                float amplitude = (float)GD.RandRange(30.0, 80.0);
-                int frequency = GD.RandRange(1, 3);
-                int direction = GD.Randf() > 0.5f ? 1 : -1;
-                double randomDuration = GD.RandRange(0.8, 1.4);
-                float waveAmplitude = (float)GD.RandRange(15.0, 35.0);
-                float waveFrequency = (float)GD.RandRange(2.0, 4.0);
-
-                Vector2 baseScale = Vector2.One; 
-                float maxScaleBonus = (float)GD.RandRange(1, 1.5);
-
-                Vector2 startPos = vfx.Position;
-                Vector2 screenPos = egg.GetGlobalTransformWithCanvas() * (egg.Size * 0.5f);
-                Vector2 targetEgg = vfx.GetViewport().GetCanvasTransform().AffineInverse() * screenPos;
-
-                Vector2 moveDir = (targetEgg - startPos).Normalized();
-                Vector2 perpendicular = new(-moveDir.Y, moveDir.X);
-
                 Tween tween = vfx.CreateTween();
-
-                tween.SetProcessMode(Tween.TweenProcessMode.Idle);
 
                 tween.TweenInterval(0.5);
 
@@ -177,6 +161,24 @@ namespace TheDragonsPuzzleSeals.Features.Map
 
                 // Move Seal Power
                 Tween tweenMove = vfx.CreateTween();
+
+                //Calculate path
+                float amplitude       = (float)GD.RandRange(30.0, 80.0);
+                int frequency         = GD.RandRange(1, 3);
+                int direction         = GD.Randf() > 0.5f ? 1 : -1;
+                double randomDuration = GD.RandRange(1.5, 1.7);
+                float waveAmplitude   = (float)GD.RandRange(15.0, 35.0);
+                float waveFrequency   = (float)GD.RandRange(2.0, 4.0);
+
+                Vector2 baseScale   = Vector2.One; 
+                float maxScaleBonus = (float)GD.RandRange(1, 1.5);
+
+                // Get Position vfx and Egg on Header
+                Vector2 startPos  = vfx.Position;
+                Vector2 targetEgg = GameWorld.ConvertPositionToWorld(GameContext.Egg, vfx);
+
+                Vector2 moveDir = (targetEgg - startPos).Normalized();
+                Vector2 perpendicular = new(-moveDir.Y, moveDir.X);
 
                 tweenMove.TweenMethod(Callable.From<float>((t) =>
                 {
@@ -193,19 +195,28 @@ namespace TheDragonsPuzzleSeals.Features.Map
 
                     vfx.Scale = baseScale + (Vector2.One * (arcFactor * maxScaleBonus));
                 }), 0.0f, 1.0f, randomDuration)
-                    .SetTrans(Tween.TransitionType.Sine)
-                    .SetEase(Tween.EaseType.InOut);
+                    .SetTrans(Tween.TransitionType.Quint)
+                    .SetEase(Tween.EaseType.In);
 
+                // Remove Vfx
                 tweenMove.TweenCallback(Callable.From(
                     () =>
                     {
+                        GameContext.EggType = seal.Model.Type;
+                        GameContext.EggReceivePowerNumber++;
+
+                        // Bus Event to Egg HUD
+                        GameEventBus.Instance.Publish(new EggReceivePowerEvent(GameContext.EggType));
+
                         // Remove Vfx
                         if(GDObject.Check(vfx))
                         {
                             var particles = vfx.GetNodeOrNull<GpuParticles2D>("Particle");
+                            var mark = vfx.GetNodeOrNull<Sprite2D>("Mark");
                             if (particles != null)
                             {
                                 particles.Emitting = false;
+                                mark.QueueFree();
 
                                 particles.Finished += () =>
                                 {
@@ -217,6 +228,7 @@ namespace TheDragonsPuzzleSeals.Features.Map
                             }
                             else
                             {
+                                mark.QueueFree();
                                 vfx.QueueFree();
                             }
                         }
@@ -356,7 +368,7 @@ namespace TheDragonsPuzzleSeals.Features.Map
         }
 
         /// <summary>
-        /// 
+        /// Spawn Special Seals
         /// </summary>
         /// <param name="specialSeals"></param>
         /// <returns></returns>

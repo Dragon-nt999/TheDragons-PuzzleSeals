@@ -11,7 +11,7 @@ namespace TheDragonsPuzzleSeals.Features.Map
                                             HashSet<Seal> sealToMergeList) : ICommand
     {
         private readonly MapContextModel _ctx = ctx;
-        private HashSet<Seal> _sealToMergeList = sealToMergeList;
+        private readonly HashSet<Seal> _sealToMergeList = sealToMergeList;
 
         /// <summary>
         /// Main execution function

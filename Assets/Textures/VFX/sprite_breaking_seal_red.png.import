@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://7adaqvxouvcv"
-path="res://.godot/imported/sprite_breaking_seal_red.png-0a582b35d699ce95b8bfdd53c3f6e56d.ctex"
+path="res://.godot/imported/sprite_breaking_seal_red.png-4ce4b6b83f146f4af4fe6673b58fefdc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/VFX/sprite_breaking_seal_red.png"
-dest_files=["res://.godot/imported/sprite_breaking_seal_red.png-0a582b35d699ce95b8bfdd53c3f6e56d.ctex"]
+source_file="res://Assets/Textures/Vfx/sprite_breaking_seal_red.png"
+dest_files=["res://.godot/imported/sprite_breaking_seal_red.png-4ce4b6b83f146f4af4fe6673b58fefdc.ctex"]
 
 [params]
 

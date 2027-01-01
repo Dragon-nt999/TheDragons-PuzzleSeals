@@ -13,8 +13,11 @@ namespace TheDragonsPuzzleSeals.Core.Managers
 	{
 		public static TextureManager Instance { get; private set; }
 		private readonly Dictionary<SealType, Texture2D> _sealTextureCache = [];
+		private readonly Dictionary<SealType, Texture2D> _sealMarkTextureCache = [];
+		private readonly Dictionary<SealType, Texture2D> _eggTextureCache = [];
 		private readonly Dictionary<FrameCellType, Texture2D> _frameCellTextureCache = [];
 		private readonly Dictionary<StoneCellType, Texture2D> _stoneCellTextureCache = [];
+		
 
 		// Called when the node enters the scene tree for the first time.
 		public override void _Ready()
@@ -40,6 +43,12 @@ namespace TheDragonsPuzzleSeals.Core.Managers
 			_sealTextureCache[SealType.match_4_V] = GD.Load<Texture2D>("res://Assets/Textures/Seals/match_4_V.png");
 			_sealTextureCache[SealType.match_5]   = GD.Load<Texture2D>("res://Assets/Textures/Seals/match_5.png");
 			_sealTextureCache[SealType.match_TL]  = GD.Load<Texture2D>("res://Assets/Textures/Seals/match_TL.png");
+
+			// Seal Textures mark
+			_sealMarkTextureCache[SealType.blue]   = GD.Load<Texture2D>("res://Assets/Textures/Seal_mark/seal_mark_blue.png");
+			_sealMarkTextureCache[SealType.red]    = GD.Load<Texture2D>("res://Assets/Textures/Seal_mark/seal_mark_red.png");
+			_sealMarkTextureCache[SealType.yellow] = GD.Load<Texture2D>("res://Assets/Textures/Seal_mark/seal_mark_yellow.png");
+			_sealMarkTextureCache[SealType.green]  = GD.Load<Texture2D>("res://Assets/Textures/Seal_mark/seal_mark_green.png");
 
 			// Frame Cell Textures
 			_frameCellTextureCache[FrameCellType.bot_1] = GD.Load<Texture2D>("res://Assets/Textures/FrameCell/bot_1.png");
@@ -80,11 +89,23 @@ namespace TheDragonsPuzzleSeals.Core.Managers
 			_stoneCellTextureCache[StoneCellType.cell_green_2] = GD.Load<Texture2D>("res://Assets/Textures/StoneCell/cell_green_2.png");
 			_stoneCellTextureCache[StoneCellType.cell_green_3] = GD.Load<Texture2D>("res://Assets/Textures/StoneCell/cell_green_3.png");
 			_stoneCellTextureCache[StoneCellType.cell_green_4] = GD.Load<Texture2D>("res://Assets/Textures/StoneCell/cell_green_4.png");
+
+			// Egg
+			_eggTextureCache[SealType.blue]   = GD.Load<Texture2D>("res://Assets/Textures/HUD/Header/Egg/egg_blue.png");
+			_eggTextureCache[SealType.green]  = GD.Load<Texture2D>("res://Assets/Textures/HUD/Header/Egg/egg_green.png");
+			_eggTextureCache[SealType.yellow] = GD.Load<Texture2D>("res://Assets/Textures/HUD/Header/Egg/egg_yellow.png");
+			_eggTextureCache[SealType.red]    = GD.Load<Texture2D>("res://Assets/Textures/HUD/Header/Egg/egg_red.png");
+			_eggTextureCache[SealType.none]   = GD.Load<Texture2D>("res://Assets/Textures/HUD/Header/Egg/egg_none.png");
 		}
 
 		public Texture2D GetSealTexture(SealType type)
 		{
 			return _sealTextureCache.GetValueOrDefault(type);
+		}
+
+		public Texture2D GetSealMarkTexture(SealType type)
+		{
+			return _sealMarkTextureCache.GetValueOrDefault(type);
 		}
 
 		public Texture2D GetFrameCellTexture(FrameCellType type)
@@ -95,6 +116,11 @@ namespace TheDragonsPuzzleSeals.Core.Managers
 		public Texture2D GetStoneCellTexture(StoneCellType type)
 		{
 			return _stoneCellTextureCache.GetValueOrDefault(type);
+		}
+
+		public Texture2D GetEggTexture(SealType type)
+		{
+			return _eggTextureCache.GetValueOrDefault(type);
 		}
 	}
 }

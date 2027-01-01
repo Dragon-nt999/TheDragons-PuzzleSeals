@@ -4,6 +4,7 @@ namespace TheDragonsPuzzleSeals.Features.Seals
 {
     public enum SealType
     {
+        none,
         blue,
         red,
         green,

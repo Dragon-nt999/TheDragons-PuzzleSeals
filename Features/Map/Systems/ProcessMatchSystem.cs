@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Godot;
+using TheDragonsPuzzleSeals.Core;
 using TheDragonsPuzzleSeals.Core.Data;
 using TheDragonsPuzzleSeals.Features.Seals;
 
@@ -34,6 +36,7 @@ namespace TheDragonsPuzzleSeals.Features.Map
                 // Destroy seal in match-3
                 if(matchToDestroy.Count > 0)
                 {
+                    // Play destroy Seal
                     await MapAnimService.PlayDestroy(matchToDestroy);
                     await MapAnimService.PlayFlySealPowerVfx(matchToDestroy);
                     new DestroyCommand(_ctx, matchToDestroy).Execute();
