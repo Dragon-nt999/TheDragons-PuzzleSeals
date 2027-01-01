@@ -18,4 +18,23 @@ public static class GameContext
         get => _eggType;
         set => _eggType = value;
     }
+
+    private static int _eggReceivePowerNumber = 0;
+    public static int EggReceivePowerNumber
+    {
+        get => _eggReceivePowerNumber;
+        set => _eggReceivePowerNumber = value;
+        /*set
+        {
+            if(value > 9)
+            {
+                _eggReceivePowerNumber = 1;
+                _eggType = SealType.none;
+            }
+            else
+            {
+                _eggReceivePowerNumber = value;
+            }
+        }*/
+    }
 }

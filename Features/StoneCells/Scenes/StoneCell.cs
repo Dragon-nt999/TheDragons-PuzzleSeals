@@ -30,7 +30,7 @@ namespace TheDragonsPuzzleSeals.Features.StoneCells
         {
             _sprite = GetNode<Sprite2D>("Object");
 
-            GameEventBus.Instance.SwapExecuted += OnSwapExecuted;
+            GameEventBus.Instance.Subscribe<SwapExecutedEvent>(OnSwapExecuted);
         }
 
         public void Initialize(Vector2I posCell, float size)
@@ -54,7 +54,7 @@ namespace TheDragonsPuzzleSeals.Features.StoneCells
         
         public override void _ExitTree()
         {
-            GameEventBus.Instance.SwapExecuted -= OnSwapExecuted;
+            GameEventBus.Instance.Unsubscribe<SwapExecutedEvent>(OnSwapExecuted);
         }
 
         private void OnSwapExecuted(SwapExecutedEvent @event)

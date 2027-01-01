@@ -27,8 +27,6 @@ spread = 180.0
 initial_velocity_min = 50.0
 initial_velocity_max = 100.0
 gravity = Vector3(0, 0, 0)
-scale_min = 4.0
-scale_max = 7.0
 color = Color(0.16444838, 0.7629771, 0.8370883, 1)
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wxabh"]
@@ -38,8 +36,6 @@ spread = 180.0
 initial_velocity_min = 50.0
 initial_velocity_max = 100.0
 gravity = Vector3(0, 0, 0)
-scale_min = 4.0
-scale_max = 8.0
 color = Color(0.32941177, 0.7921569, 0.41960785, 1)
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4fjpc"]
@@ -49,8 +45,6 @@ spread = 180.0
 initial_velocity_min = 50.0
 initial_velocity_max = 100.0
 gravity = Vector3(0, 0, 0)
-scale_min = 4.0
-scale_max = 8.0
 color = Color(0.9922685, 0.5163169, 0.53905326, 1)
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_88p0n"]
@@ -60,8 +54,6 @@ spread = 180.0
 initial_velocity_min = 50.0
 initial_velocity_max = 100.0
 gravity = Vector3(0, 0, 0)
-scale_min = 6.0
-scale_max = 6.0
 color = Color(0.73172444, 0.69994575, 0.20545828, 1)
 
 [node name="Header" type="Control" unique_id=1790902511 node_paths=PackedStringArray("_egg")]
@@ -128,6 +120,7 @@ scale = Vector2(0.38, 0.38)
 texture = ExtResource("4_24jeh")
 
 [node name="Particle" type="GPUParticles2D" parent="MarginContainer/HBoxContainer/EggContainer/MarginContainer/Egg/Mark_blue" unique_id=1484445733]
+visible = false
 material = SubResource("CanvasItemMaterial_4fjpc")
 emitting = false
 amount = 50
@@ -143,6 +136,7 @@ scale = Vector2(0.37, 0.37)
 texture = ExtResource("6_ftlbg")
 
 [node name="Particle" type="GPUParticles2D" parent="MarginContainer/HBoxContainer/EggContainer/MarginContainer/Egg/Mark_green" unique_id=1199985526]
+visible = false
 material = SubResource("CanvasItemMaterial_4fjpc")
 emitting = false
 amount = 50
@@ -158,6 +152,7 @@ scale = Vector2(0.36, 0.36)
 texture = ExtResource("7_4fjpc")
 
 [node name="Particle" type="GPUParticles2D" parent="MarginContainer/HBoxContainer/EggContainer/MarginContainer/Egg/Mark_red" unique_id=919577368]
+visible = false
 material = SubResource("CanvasItemMaterial_4fjpc")
 emitting = false
 amount = 50
@@ -173,6 +168,7 @@ scale = Vector2(0.33, 0.33)
 texture = ExtResource("8_wxabh")
 
 [node name="Particle" type="GPUParticles2D" parent="MarginContainer/HBoxContainer/EggContainer/MarginContainer/Egg/Mark_yellow" unique_id=525221667]
+visible = false
 material = SubResource("CanvasItemMaterial_4fjpc")
 emitting = false
 amount = 50

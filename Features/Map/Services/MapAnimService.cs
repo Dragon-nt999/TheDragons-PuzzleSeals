@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using TheDragonsPuzzleSeals.Core;
+using TheDragonsPuzzleSeals.Core.Events;
 using TheDragonsPuzzleSeals.Core.Managers;
 using TheDragonsPuzzleSeals.Core.Utils;
 using TheDragonsPuzzleSeals.Features.Seals;
@@ -118,12 +119,6 @@ namespace TheDragonsPuzzleSeals.Features.Map
 
                 tweens.Add(tween);
 
-                // Mark Egg with Type Seal
-                if(GameContext.EggType == SealType.none)
-                {
-                    GameContext.EggType = seal.Model.Type;
-                }
-
                 // Play Vfx Explosion
                 _= MapVFxService.PlayExplosionSealVfx(seal);
 
@@ -145,7 +140,7 @@ namespace TheDragonsPuzzleSeals.Features.Map
             {
                 if(!GDObject.Check(seal)) return;
 
-                if(GameContext.EggType != seal.Model.Type) return;
+                if(seal.Model.Type != GameContext.EggType && GameContext.EggType != SealType.none) return;
 
                 Node2D vfx = MapVFxService.GetFlySealPowerVfx(seal);
 
@@ -157,6 +152,15 @@ namespace TheDragonsPuzzleSeals.Features.Map
                     vfx.QueueFree();
                     return;
                 }
+
+                Tween tween = vfx.CreateTween();
+
+                tween.TweenInterval(0.5);
+
+                tweens.Add(tween);
+
+                // Move Seal Power
+                Tween tweenMove = vfx.CreateTween();
 
                 //Calculate path
                 float amplitude       = (float)GD.RandRange(30.0, 80.0);
@@ -175,15 +179,6 @@ namespace TheDragonsPuzzleSeals.Features.Map
 
                 Vector2 moveDir = (targetEgg - startPos).Normalized();
                 Vector2 perpendicular = new(-moveDir.Y, moveDir.X);
-
-                Tween tween = vfx.CreateTween();
-
-                tween.TweenInterval(0.5);
-
-                tweens.Add(tween);
-
-                // Move Seal Power
-                Tween tweenMove = vfx.CreateTween();
 
                 tweenMove.TweenMethod(Callable.From<float>((t) =>
                 {
@@ -207,6 +202,13 @@ namespace TheDragonsPuzzleSeals.Features.Map
                 tweenMove.TweenCallback(Callable.From(
                     () =>
                     {
+                        GameContext.EggType = seal.Model.Type;
+                        GameContext.EggReceivePowerNumber++;
+
+                        // Bus Event to Egg HUD
+                        GameEventBus.Instance.Publish(new EggReceivePowerEvent(GameContext.EggType));
+
+                        // Remove Vfx
                         if(GDObject.Check(vfx))
                         {
                             var particles = vfx.GetNodeOrNull<GpuParticles2D>("Particle");

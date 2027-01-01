@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dymxiir67t7x0"]
+
+[ext_resource type="Texture2D" uid="uid://bug24fbclepbl" path="res://Assets/Textures/Seal_mark/seal_mark_blue.png" id="1_8mf0s"]
+[ext_resource type="Texture2D" uid="uid://c0e7dcag84wbl" path="res://Assets/Textures/HUD/Header/Egg/egg_blue.png" id="1_jcyd6"]
+[ext_resource type="Texture2D" uid="uid://qe0wnk3wbm71" path="res://Assets/Textures/Vfx/sprite_dust.png" id="2_u3n4d"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_jcyd6"]
+blend_mode = 1
+particles_animation = true
+particles_anim_h_frames = 7
+particles_anim_v_frames = 7
+particles_anim_loop = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rpikp"]
+particle_flag_disable_z = true
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 0, 0)
+scale_min = 6.0
+scale_max = 6.0
+color = Color(0.43529412, 0.7294118, 0.8156863, 1)
+
+[node name="MarkBluePower" type="Node2D" unique_id=1735974060]
+
+[node name="Egg" type="Sprite2D" parent="." unique_id=109508907]
+texture = ExtResource("1_jcyd6")
+
+[node name="Mark" type="Sprite2D" parent="." unique_id=895248580]
+clip_children = 1
+position = Vector2(1.0000005, -10)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_8mf0s")
+
+[node name="Particle" type="GPUParticles2D" parent="Mark" unique_id=328164242]
+material = SubResource("CanvasItemMaterial_jcyd6")
+amount = 50
+texture = ExtResource("2_u3n4d")
+lifetime = 5.0
+process_material = SubResource("ParticleProcessMaterial_rpikp")
